@@ -35,7 +35,7 @@ export interface AppConfig {
 
 const PORT = parseInt(process.env.PORT || '5001', 10);
 const SPREADSHEET_ID = (process.env.GOOGLE_SPREADSHEET_ID || '').trim();
-const DRIVE_FOLDER_ID = (process.env.GOOGLE_DRIVE_FOLDER_ID || '1cJAu7H0d3m64mkIeG11Shi5spdcBDzZa').trim();
+const DRIVE_FOLDER_ID = (process.env.GOOGLE_DRIVE_FOLDER_ID || '1xJs5tXjzhgwpUBxg19C9b5M9Og429xXw').trim();
 let rawCredentialsPath = (process.env.GOOGLE_CREDENTIALS_PATH || '').trim();
 if ((rawCredentialsPath.startsWith('"') && rawCredentialsPath.endsWith('"')) ||
     (rawCredentialsPath.startsWith("'") && rawCredentialsPath.endsWith("'"))) {
