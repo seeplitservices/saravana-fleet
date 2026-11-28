@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SEEPL Home</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#1B2433;background:#fff}
+*{box-sizing:border-box}
+a{color:#0B1F3A}
+a:hover{color:#8A5F12}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #C8963E;outline-offset:2px}
+.sec{padding:clamp(56px,8vw,104px) clamp(20px,5vw,56px)}
+.wrap{max-width:1328px;margin:0 auto}
+.row{display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,56px)}
+.col{flex:1 1 min(420px,100%);min-width:0}
+.h2{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(34px,5vw,58px);line-height:1.03;color:#0B1F3A;text-wrap:balance}
+.h3{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(24px,2.6vw,30px);line-height:1.1;color:#0B1F3A}
+.lead{margin:0;font-size:clamp(16px,1.5vw,19px);line-height:1.65;color:#2C3748;max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;font:inherit;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn-amber{background:#C8963E;color:#0B1F3A}
+.btn-amber:hover{background:#D8A64E;color:#0B1F3A}
+.btn-navy{background:#0B1F3A;color:#fff}
+.btn-navy:hover{background:#14305A;color:#fff}
+.btn-line{border-color:#fff;color:#fff}
+.btn-line:hover{background:rgba(255,255,255,.14);color:#fff}
+.btn-dark-line{border-color:#0B1F3A;color:#0B1F3A}
+.btn-dark-line:hover{background:#0B1F3A;color:#fff}
+.fld{display:flex;flex-direction:column;gap:6px;flex:1 1 200px;min-width:0}
+.fld label{font-size:14px;font-weight:600;color:#0B1F3A}
+.fld input,.fld select,.fld textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid #8993A3;background:#fff;color:#1B2433;font:inherit;font-size:16px;border-radius:0}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.rise2{animation:rise .8s .12s cubic-bezier(.2,.7,.2,1) both}
+.rise3{animation:rise .8s .24s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){.rise,.rise2,.rise3{animation:none}}
+</style>
+</helmet>
+<div style="width:100%">
+
+<dc-import name="Header" current="home" hint-size="100%,120px"></dc-import>
+
+<!-- HERO -->
+<section style="position:relative;background:#0B1F3A;color:#fff;overflow:hidden">
+  <img src="./assets/86ffe38520109fa104f01e7c32ef8b1d.jpg" alt="SEEPL head office building, Sriperumbudur" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,31,58,.96) 0%,rgba(11,31,58,.84) 52%,rgba(11,31,58,.62) 100%)"></div>
+  <div class="wrap" style="position:relative;padding:clamp(72px,12vw,150px) clamp(20px,5vw,56px) clamp(80px,12vw,150px)">
+    <h1 class="rise" style="margin:0;max-width:11em;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(44px,8.4vw,108px);line-height:.95;text-wrap:balance">BUILDING TRUST THROUGH ENGINEERING EXCELLENCE.</h1>
+    <p class="rise2" style="margin:clamp(20px,3vw,32px) 0 0;max-width:36em;font-size:clamp(17px,1.8vw,21px);line-height:1.6;color:#E1E7F0">Delivering reliable electrical panel manufacturing and integrated MEP engineering solutions for industrial and commercial infrastructure.</p>
+    <div class="rise3" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(28px,4vw,44px)">
+      <a class="btn btn-amber" href="#divisions">Explore Our Capabilities</a>
+      <a class="btn btn-line" href="Contact.dc.html">Contact Our Team</a>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIAL STRIP -->
+<section style="background:#F3EFE8;border-top:4px solid #C8963E">
+  <div class="wrap" style="padding:clamp(24px,3vw,36px) clamp(20px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px 32px">
+    <div><div class="h3">ISO 9001:2015</div><div style="margin-top:4px;font-size:15px;line-height:1.5;color:#4A5463">Certified quality management</div></div>
+    <div><div class="h3">ESA grade</div><div style="margin-top:4px;font-size:15px;line-height:1.5;color:#4A5463">Licensed electrical contractor</div></div>
+    <div><div class="h3">ABB ArTu K</div><div style="margin-top:4px;font-size:15px;line-height:1.5;color:#4A5463">Licence partner for LT switchboards</div></div>
+    <div><div class="h3">Up to 220/230 kV</div><div style="margin-top:4px;font-size:15px;line-height:1.5;color:#4A5463">HT substation and line works</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="sec">
+  <div class="wrap row" style="align-items:flex-start">
+    <div class="col">
+      <h2 class="h2">About SEEPL</h2>
+      <p class="lead" style="margin-top:24px">Saravanan Electricals &amp; Engineering Pvt. Ltd. is a Chennai-based MEP engineering and contracting company. We design, engineer, supply, install, test, commission and service integrated electro-mechanical systems, utilities and equipment.</p>
+      <p class="lead" style="margin-top:16px">We provide end-to-end engineering solutions, with quality execution, compliance with international standards, adherence to project specifications and timely delivery.</p>
+      <div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0;border-top:1px solid #C9CFD8">
+        <div style="padding:16px 12px 16px 0;border-bottom:1px solid #C9CFD8;font-weight:600;color:#0B1F3A">LT electrical panel board manufacturer</div>
+        <div style="padding:16px 12px 16px 0;border-bottom:1px solid #C9CFD8;font-weight:600;color:#0B1F3A">MEP engineering and contracting</div>
+        <div style="padding:16px 12px 16px 0;border-bottom:1px solid #C9CFD8;font-weight:600;color:#0B1F3A">HT infrastructure and transformer installation</div>
+        <div style="padding:16px 12px 16px 0;border-bottom:1px solid #C9CFD8;font-weight:600;color:#0B1F3A">Industrial electrical and mechanical solutions</div>
+      </div>
+      <a class="btn btn-dark-line" href="About.dc.html" style="margin-top:32px">More about SEEPL</a>
+    </div>
+    <div class="col">
+      <img src="./assets/82427788ea395242315764598592e44c.jpg" alt="Completed interior electrical and ducting installation" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
+    </div>
+  </div>
+</section>
+
+<!-- DIVISIONS -->
+<section id="divisions" style="display:flex;flex-wrap:wrap">
+  <div style="flex:1 1 min(520px,100%);min-width:0;background:#0B1F3A;color:#fff;display:flex;flex-direction:column">
+    <img src="./assets/93844ca5fe80a9141ded2c9cfb4cd308.jpg" alt="LT panel line-up" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover">
+    <div style="padding:clamp(32px,5vw,64px) clamp(20px,5vw,56px) clamp(40px,6vw,72px);display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+      <h2 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(36px,5vw,60px);line-height:1;text-wrap:balance">LT Panel Board Manufacturing</h2>
+      <p style="margin:0;font-size:clamp(16px,1.5vw,18px);line-height:1.65;color:#D5DCE8;max-width:46ch">In-house design and manufacture of LT panels, including ABB ArTu K and Schneider Electric panel solutions and custom-engineered boards.</p>
+      <a class="btn btn-amber" href="LTPanels.dc.html">View panel manufacturing</a>
+    </div>
+  </div>
+  <div style="flex:1 1 min(520px,100%);min-width:0;background:#F3EFE8;color:#0B1F3A;display:flex;flex-direction:column">
+    <img src="./assets/2606f61537d7b1218a9ba9d076063c19.jpg" alt="Ducting installation on site" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover">
+    <div style="padding:clamp(32px,5vw,64px) clamp(20px,5vw,56px) clamp(40px,6vw,72px);display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+      <h2 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(36px,5vw,60px);line-height:1;text-wrap:balance">MEP Engineering &amp; Contracting</h2>
+      <p style="margin:0;font-size:clamp(16px,1.5vw,18px);line-height:1.65;color:#2C3748;max-width:46ch">HT line works and transformer installations, electrical and mechanical installations, HVAC, fire protection, piping, plumbing and statutory approvals.</p>
+      <a class="btn btn-navy" href="MEP.dc.html">View MEP services</a>
+    </div>
+  </div>
+</section>
+
+<!-- CORE EXPERTISE -->
+<section id="expertise" class="sec">
+  <div class="wrap">
+    <h2 class="h2">Our Core Expertise</h2>
+    <p class="lead" style="margin-top:16px">Ten MEP services, executed under one contract for industrial and commercial sites.</p>
+    <div style="margin-top:clamp(32px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:28px">
+      <sc-for list="{{services}}" as="s" hint-placeholder-count="10">
+        <a href="{{s.href}}" style="display:flex;flex-direction:column;text-decoration:none;background:#F3F5F8;border-top:3px solid #0B1F3A;color:#1B2433">
+          <img src="{{s.img}}" alt="" style="display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#C9CFD8">
+          <div style="padding:22px 22px 26px;display:flex;flex-direction:column;gap:8px">
+            <h3 class="h3" style="font-size:26px">{{s.title}}</h3>
+            <p style="margin:0;font-size:15px;line-height:1.6;color:#2C3748">{{s.desc}}</p>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- LT PANELS -->
+<section id="panels" class="sec" style="background:#0B1F3A;color:#fff">
+  <div class="wrap row" style="align-items:flex-start">
+    <div class="col">
+      <h2 class="h2" style="color:#fff">LT Panel Manufacturing</h2>
+      <p class="lead" style="margin-top:20px;color:#D5DCE8">Panels are designed and built in-house, from standard ABB and Schneider Electric assemblies to boards engineered for a specific plant.</p>
+      <div style="margin-top:32px;display:flex;flex-direction:column;gap:0;border-top:1px solid rgba(255,255,255,.25)">
+        <div style="padding:20px 0;border-bottom:1px solid rgba(255,255,255,.25)"><div style="font-weight:600;color:#E3B766">In-house design and manufacturing</div><div style="margin-top:6px;line-height:1.6;color:#D5DCE8">LT panels designed and built to IEC 61439 / TTE and IEC 60439 / TTE standards.</div></div>
+        <div style="padding:20px 0;border-bottom:1px solid rgba(255,255,255,.25)"><div style="font-weight:600;color:#E3B766">Authorised panel builders</div><div style="margin-top:6px;line-height:1.6;color:#D5DCE8">Manufacturing partner for ABB's ArTu K range and Schneider Electric's LT panels.</div></div>
+        <div style="padding:20px 0;border-bottom:1px solid rgba(255,255,255,.25)"><div style="font-weight:600;color:#E3B766">Custom-engineered panels</div><div style="margin-top:6px;line-height:1.6;color:#D5DCE8">Panels built to quality, safety and Indian and international standards.</div></div>
+      </div>
+      <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+        <img src="./assets/df5c5e173599c84b9fcc76702dc2ea24.jpg" alt="ABB" style="display:block;height:64px;width:auto;background:#fff">
+        <img src="./assets/65dd2bab3dc6ec3097f1b98f6fcae234.jpg" alt="Schneider Electric" style="display:block;height:64px;width:auto;background:#fff">
+      </div>
+      <p style="margin:20px 0 0;font-size:14px;line-height:1.55;color:#B9C4D6">[Add panel ratings, form of separation, IP ratings and factory capacity here. None are stated until confirmed.]</p>
+      <a class="btn btn-amber" href="LTPanels.dc.html" style="margin-top:28px">Explore LT panels</a>
+    </div>
+    <div class="col" style="display:flex;flex-direction:column;gap:16px">
+      <img src="./assets/93844ca5fe80a9141ded2c9cfb4cd308.jpg" alt="Switchboard line-up with breaker doors" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover">
+      <img src="./assets/3bd86928b23c237de6291e4c0652d353.jpg" alt="LT panels in assembly and on site" style="display:block;width:100%;aspect-ratio:16/11;object-fit:cover">
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="sec" style="background:#F3EFE8">
+  <div class="wrap">
+    <h2 class="h2">Our Project Experience</h2>
+    <p class="lead" style="margin-top:16px">Electrical infrastructure, transformer, industrial installation and MEP work across industrial and commercial sites. Ongoing projects are listed apart from completed work.</p>
+    <div class="row" style="margin-top:clamp(32px,5vw,56px);align-items:flex-start">
+      <div class="col" style="background:#fff;border-top:4px solid #C8963E;padding:clamp(22px,3vw,36px)">
+        <h3 class="h3">Ongoing projects</h3>
+        <div style="margin-top:16px;display:flex;flex-direction:column">
+          <sc-for list="{{ongoing}}" as="p" hint-placeholder-count="10">
+            <div style="display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;padding:12px 0;border-bottom:1px solid #E0E4EA"><span style="font-weight:600;color:#0B1F3A">{{p.name}}</span><span style="color:#4A5463">{{p.place}}</span></div>
+          </sc-for>
+        </div>
+        <p style="margin:16px 0 0;font-size:14px;line-height:1.55;color:#4A5463">[Add scope and industry for each project.]</p>
+      </div>
+      <div class="col" style="background:#0B1F3A;color:#fff;padding:clamp(22px,3vw,36px)">
+        <h3 class="h3" style="color:#fff">Delivered projects</h3>
+        <p style="margin:14px 0 0;line-height:1.65;color:#D5DCE8">Projects delivered for United Breweries, Hwashin Automotive, Dongsan Automotive, Greaves Cotton, Festo Controls, 3M India and other organisations across India, grouped by industry on the projects page.</p>
+        <div style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px">
+          <img src="./assets/93844ca5fe80a9141ded2c9cfb4cd308.jpg" alt="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
+          <img src="./assets/82427788ea395242315764598592e44c.jpg" alt="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
+          <img src="./assets/0fcae9ce9f04a4f0da841783deec32ae.jpg" alt="" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover">
+        </div>
+        <a class="btn btn-amber" href="Projects.dc.html" style="margin-top:24px">See all projects</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="sec" style="background:#E6ECF3">
+  <div class="wrap">
+    <h2 class="h2">Industries We Serve</h2>
+    <div style="margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px">
+      <sc-for list="{{industries}}" as="i" hint-placeholder-count="6">
+        <div style="background:#fff;border-top:3px solid #C8963E;padding:26px 26px 28px">
+          <h3 class="h3">{{i.name}}</h3>
+          <p style="margin:12px 0 0;font-size:15px;line-height:1.65;color:#2C3748">{{i.clients}}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients" class="sec">
+  <div class="wrap">
+    <h2 class="h2">Our Clients</h2>
+    <p class="lead" style="margin-top:16px">Leading industrial, commercial and healthcare organisations across India.</p>
+    <div style="margin-top:clamp(28px,4vw,44px);border:1px solid #D9DEE6;background:#fff;padding:clamp(12px,2vw,24px)">
+      <img src="./assets/6076cc170b11cab79b1bae1287401ec0.jpg" alt="Logos of SEEPL clients and partners" style="display:block;width:100%;height:auto">
+    </div>
+    <a class="btn btn-dark-line" href="Clients.dc.html" style="margin-top:28px">See the full client list</a>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section class="sec" style="background:#14305A;color:#fff">
+  <div class="wrap">
+    <h2 class="h2" style="color:#fff">Our Credentials</h2>
+    <div style="margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px">
+      <div style="padding-top:20px;border-top:3px solid #C8963E"><div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(26px,3vw,34px);line-height:1.1">ISO 9001:2015 certification</div><p style="margin:10px 0 0;line-height:1.6;color:#D5DCE8">Quality management for the manufacture, supply, installation and commissioning of HT and LT electrical panels and equipment, and MEP contracting. [Add current certificate number and validity.]</p></div>
+      <div style="padding-top:20px;border-top:3px solid #C8963E"><div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(26px,3vw,34px);line-height:1.1">ESA grade licensed electrical contractor</div><p style="margin:10px 0 0;line-height:1.6;color:#D5DCE8">[Add licence number and validity.]</p></div>
+      <div style="padding-top:20px;border-top:3px solid #C8963E"><div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(26px,3vw,34px);line-height:1.1">Engineering consulting and contracting</div><p style="margin:10px 0 0;line-height:1.6;color:#D5DCE8">Design, engineering, supply, installation, testing, commissioning and servicing under one team.</p></div>
+      <div style="padding-top:20px;border-top:3px solid #C8963E"><div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(26px,3vw,34px);line-height:1.1">ABB ArTu K licence partner</div><p style="margin:10px 0 0;line-height:1.6;color:#D5DCE8">Licensed to manufacture, promote, integrate and sell ArTu K low voltage switchboards. Certificate valid to 31 December 2027.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec" style="background:#F3EFE8">
+  <div class="wrap row" style="align-items:flex-start">
+    <div class="col">
+      <h2 class="h2">Tell us what you are building</h2>
+      <p class="lead" style="margin-top:20px">Send the scope, drawings or a panel schedule. Our team will reply with next steps.</p>
+      <div style="margin-top:32px;font-size:16px;line-height:1.7;color:#2C3748">
+        <div style="font-weight:600;color:#0B1F3A">Head office</div>
+        <div>91/B Chettipedu Industrial Estate, Mevalurkuppam, Sriperumbudur Tk, Kanchipuram Dt. 602 105, near Apollo Engineering College</div>
+        <div style="margin-top:14px">95000 20492 &nbsp;|&nbsp; 98848 43211</div>
+        <div>info@seepl.in &nbsp;|&nbsp; saravananelectricals2013@gmail.com</div>
+      </div>
+      <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn btn-navy" href="https://wa.me/919500020492">Chat on WhatsApp</a>
+        <a class="btn btn-dark-line" href="https://www.google.com/maps/search/?api=1&amp;query=Saravanan+Electricals+and+Engineering+Chettipedu+Industrial+Estate+Sriperumbudur">Open in Google Maps</a>
+      </div>
+    </div>
+    <form class="col" style="background:#fff;padding:clamp(22px,3.5vw,40px);display:flex;flex-direction:column;gap:18px;border-top:4px solid #C8963E">
+      <div style="display:flex;flex-wrap:wrap;gap:18px">
+        <div class="fld"><label for="h-name">Name</label><input id="h-name" type="text" autocomplete="name"></div>
+        <div class="fld"><label for="h-co">Company</label><input id="h-co" type="text" autocomplete="organization"></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:18px">
+        <div class="fld"><label for="h-mail">Email</label><input id="h-mail" type="email" autocomplete="email"></div>
+        <div class="fld"><label for="h-tel">Phone</label><input id="h-tel" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="fld" style="flex:none"><label for="h-div">Enquiry about</label><select id="h-div"><option>LT panel manufacturing</option><option>MEP engineering and contracting</option><option>Other</option></select></div>
+      <div class="fld" style="flex:none"><label for="h-msg">Project details</label><textarea id="h-msg" rows="5"></textarea></div>
+      <button type="button" class="btn btn-amber" style="align-self:flex-start">Get a Quote</button>
+    </form>
+  </div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,620px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      services: [
+        { title: 'HT Line Works and Transformers', desc: 'HT substation and transmission line works, transformer installation, HT cable laying and overhead line erection.', href: 'HTWorks.dc.html', img: './assets/0fcae9ce9f04a4f0da841783deec32ae.jpg' },
+        { title: 'Electrical Installations', desc: 'Power distribution, cable laying and termination, panel installation, lighting and earthing.', href: 'Electrical.dc.html', img: './assets/be0e8446a77a9ebd2b64864a326e3d08.jpg' },
+        { title: 'Mechanical Installations', desc: 'Structural steel, compressed air lines, air conditioning, ducting and thermal insulation.', href: 'Mechanical.dc.html', img: './assets/4bb2bf9eed97c45c7195981daa50bdb0.jpg' },
+        { title: 'HVAC and Ducting Works', desc: 'Air conditioning, ventilation and ducting with air balancing, testing and commissioning.', href: 'HVAC.dc.html', img: './assets/2606f61537d7b1218a9ba9d076063c19.jpg' },
+        { title: 'Fire Protection Systems', desc: 'Fire hydrant and sprinkler systems, pump systems, fire alarm and public address systems.', href: 'Fire.dc.html', img: './assets/353de4716c31641e4dac1a72f41b4ab5.jpg' },
+        { title: 'Compressor Air Piping Works', desc: 'Routing and connection of compressed air pipelines, fittings and valves, with leak-free testing.', href: 'Piping.dc.html', img: './assets/0c8c88e65b20571bdc61afb194ff9506.jpg' },
+        { title: 'PHE Piping Works', desc: 'Water supply, drainage, sewerage, stormwater and sanitary piping installations.', href: 'Piping.dc.html', img: './assets/29650d0aedc15818a3208edefbc531c7.jpg' },
+        { title: 'Plumbing and Water Systems', desc: 'Plumbing, STP and ETP, RO systems, borewell systems and water treatment systems.', href: 'Piping.dc.html', img: './assets/a7dd1ca2a51fe935ec9ee82033993748.jpg' },
+        { title: 'Industrial Installations', desc: 'Installation of mechanical and electrical equipment for industrial and commercial facilities.', href: 'Mechanical.dc.html', img: './assets/93844ca5fe80a9141ded2c9cfb4cd308.jpg' },
+        { title: 'Liaisoning and Statutory Approvals', desc: 'Drawings, CEIG approvals and inspections, meter and relay testing, and utility coordination.', href: 'Liaisoning.dc.html', img: './assets/86ffe38520109fa104f01e7c32ef8b1d.jpg' }
+      ],
+      ongoing: [
+        { name: 'Spinks Softech', place: 'Sriperumbudur' },
+        { name: 'KPR Institute of Engineering and Technology', place: 'Coimbatore' },
+        { name: 'Kaleesuwari Refinery Private Limited', place: 'Sithalapakkam' },
+        { name: 'Ashok Leyland (Data Center)', place: 'Minjur' },
+        { name: 'Munoth Industries Limited', place: 'Renigunta' },
+        { name: 'Dreamtech Electronics India Pvt. Ltd', place: 'Uttar Pradesh' },
+        { name: 'KRR Air Private Limited', place: 'Gangaikondan' },
+        { name: 'OneAlpha Ventures Ltd', place: 'Oragadam' },
+        { name: 'Hiranandani Industrial Parks', place: 'Sethupakkam' },
+        { name: 'Zomato', place: 'Chennai' }
+      ],
+      industries: [
+        { name: 'Automotive Industry', clients: 'Hwashin Automotive India, Dongsan Automotive India, BorgWarner Morse TEC India and more.' },
+        { name: 'Machine Tooling & Industrial Machinery', clients: 'Greaves Cotton, Peiner Smag Machinery India, Tata International.' },
+        { name: 'Construction Machinery Manufacturing', clients: 'Doosan Power Systems India, Schwing Stetter.' },
+        { name: 'Process Industries', clients: 'United Breweries, Saint-Gobain India, Nelcast, Hinduja Foundries and more.' },
+        { name: 'Commercial & IT Infrastructure', clients: 'Sutherland Global Services, Sucons IT Park, Spinks Softech and more.' },
+        { name: 'Hospitals & Healthcare', clients: 'Apollo Hospitals Chittoor, IMPCOPS Thiruvanmiyur and government medical colleges and hospitals across Tamil Nadu.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

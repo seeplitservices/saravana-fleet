@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HVAC and Ducting</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#1B2433;background:#fff}
+*{box-sizing:border-box}
+a{color:#0B1F3A}
+a:hover{color:#8A5F12}
+a:focus-visible{outline:3px solid #C8963E;outline-offset:2px}
+.sec{padding:clamp(56px,8vw,104px) clamp(20px,5vw,56px)}
+.wrap{max-width:1328px;margin:0 auto}
+.row{display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,56px)}
+.col{flex:1 1 min(420px,100%);min-width:0}
+.h2{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(34px,5vw,58px);line-height:1.03;color:#0B1F3A;text-wrap:balance}
+.h3{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(24px,2.6vw,30px);line-height:1.1;color:#0B1F3A}
+.lead{margin:0;font-size:clamp(16px,1.5vw,19px);line-height:1.65;color:#2C3748;max-width:62ch}
+.cap{padding:22px 0;border-bottom:1px solid #C9CFD8}
+.cap p{margin:8px 0 0;line-height:1.65;color:#2C3748}
+.hl{padding:16px 0;border-bottom:1px solid #C9BFAE;line-height:1.6;color:#2C3748}
+.hl b{display:block;color:#0B1F3A}
+</style>
+</helmet>
+<div style="width:100%">
+
+<dc-import name="Header" current="mep" hint-size="100%,120px"></dc-import>
+<dc-import name="Banner" heading="HVAC &amp; Ducting" lead="Air conditioning, ventilation and ducting, with air balancing, testing and commissioning for optimal performance." image="./assets/2606f61537d7b1218a9ba9d076063c19.jpg" crumb="MEP Engineering &amp; Contracting" crumb-href="MEP.dc.html" hint-size="100%,520px"></dc-import>
+
+<section class="sec">
+  <div class="wrap row" style="align-items:flex-start">
+    <div class="col">
+      <h2 class="h2">From duct fabrication to air balancing</h2>
+      <p class="lead" style="margin-top:20px">Complete HVAC installations with ducting, followed by air balancing and indoor air quality monitoring, so the system performs as designed once the building is in use.</p>
+      <h3 class="h3" style="margin-top:32px">Scope includes</h3>
+      <ul style="margin:14px 0 0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:8px;line-height:1.6;color:#2C3748">
+        <li>HVAC system installation with ducting</li>
+        <li>Air balancing and testing</li>
+        <li>Indoor air quality monitoring</li>
+        <li>Thermal insulation</li>
+      </ul>
+    </div>
+    <div class="col" style="border-top:1px solid #C9CFD8">
+      <div class="cap"><h3 class="h3">HVAC installation</h3><p>Complete air conditioning, ventilation and air distribution system installations.</p></div>
+      <div class="cap"><h3 class="h3">Ducting and insulation</h3><p>Duct fabrication, installation and thermal insulation works.</p></div>
+      <div class="cap"><h3 class="h3">Testing and commissioning</h3><p>Air balancing, system testing and commissioning for optimal performance.</p></div>
+      <div class="cap"><h3 class="h3">Quality and compliance</h3><p>Expert execution ensuring efficient performance, quality workmanship and adherence to project specifications.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:#F3EFE8">
+  <div class="wrap row" style="align-items:flex-start">
+    <div class="col" style="flex-basis:min(400px,100%)">
+      <img src="./assets/c418c396525474d1878b81339a04b247.jpg" alt="Site photographs of installed ducting" style="display:block;width:100%;max-width:440px;height:auto">
+    </div>
+    <div class="col">
+      <h2 class="h2">Technical highlights</h2>
+      <div style="margin-top:24px;border-top:1px solid #C9BFAE">
+        <div class="hl"><b>Ducting</b>Fabricated and installed in-house, with thermal insulation.</div>
+        <div class="hl"><b>Commissioning</b>Air balancing and system testing before handover.</div>
+        <div class="hl"><b>Air quality</b>Indoor air quality monitoring.</div>
+        <div class="hl"><b>Electrical supply</b>Power and controls from our <a href="Electrical.dc.html">electrical team</a> on the same site.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dc-import name="EnquiryBand" hint-size="100%,340px"></dc-import>
+<dc-import name="Footer" hint-size="100%,620px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

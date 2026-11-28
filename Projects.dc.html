@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SEEPL Projects</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#1B2433;background:#fff}
+*{box-sizing:border-box}
+a{color:#0B1F3A}
+a:hover{color:#8A5F12}
+a:focus-visible{outline:3px solid #C8963E;outline-offset:2px}
+.sec{padding:clamp(56px,8vw,104px) clamp(20px,5vw,56px)}
+.wrap{max-width:1328px;margin:0 auto}
+.row{display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,56px)}
+.col{flex:1 1 min(420px,100%);min-width:0}
+.h2{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(34px,5vw,58px);line-height:1.03;color:#0B1F3A;text-wrap:balance}
+.h3{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(24px,2.6vw,30px);line-height:1.1;color:#0B1F3A}
+.lead{margin:0;font-size:clamp(16px,1.5vw,19px);line-height:1.65;color:#2C3748;max-width:62ch}
+.ind{background:#fff;border-top:3px solid #C8963E;padding:26px 26px 28px}
+.ind ul{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid #E0E4EA}
+.ind li{padding:10px 0;border-bottom:1px solid #E0E4EA;line-height:1.5;color:#2C3748;font-size:15px}
+</style>
+</helmet>
+<div style="width:100%">
+
+<dc-import name="Header" current="projects" hint-size="100%,120px"></dc-import>
+<dc-import name="Banner" heading="Projects" lead="Electrical infrastructure, transformer, industrial installation and MEP projects across industry in India." image="./assets/0fcae9ce9f04a4f0da841783deec32ae.jpg" crumb="Projects" crumb-href="Projects.dc.html" hint-size="100%,520px"></dc-import>
+
+<section class="sec">
+  <div class="wrap">
+    <h2 class="h2">Ongoing projects</h2>
+    <p class="lead" style="margin-top:16px">Work in progress at the following clients and locations.</p>
+    <div style="margin-top:clamp(28px,4vw,48px);border-top:2px solid #0B1F3A">
+      <sc-for list="{{ongoing}}" as="p" hint-placeholder-count="10">
+        <div style="display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;padding:16px 0;border-bottom:1px solid #D9DEE6"><span style="font-weight:600;color:#0B1F3A;font-size:clamp(16px,1.6vw,19px)">{{p.name}}</span><span style="color:#4A5463">{{p.place}}</span></div>
+      </sc-for>
+    </div>
+    <p style="margin:16px 0 0;font-size:14px;line-height:1.55;color:#4A5463">[Add scope, industry and expected completion for each project.]</p>
+  </div>
+</section>
+
+<section class="sec" style="background:#E6ECF3">
+  <div class="wrap">
+    <h2 class="h2">Delivered projects by industry</h2>
+    <p class="lead" style="margin-top:16px">Organisations we have delivered projects for, grouped by industry.</p>
+    <div style="margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;align-items:start">
+      <div class="ind"><h3 class="h3">Automotive Industry</h3><ul>
+        <li>Hwashin Automotive India Ltd., Chennai</li>
+        <li>Dongsan Automotive India Ltd., Chennai</li>
+        <li>Global Stamping and Welding Automotive Pvt. Ltd., Sriperumbudur</li>
+        <li>Myoung Shin India Automotive Pvt. Ltd., Sriperumbudur</li>
+        <li>Rico Automotive India Pvt. Ltd., Gurgaon / Oragadam</li>
+        <li>Gestamp Sungwoo Hitech India Pvt. Ltd., Mannur</li>
+        <li>Thai Summit Auto Parts India Pvt. Ltd., Sunguvarchatram</li>
+        <li>BorgWarner Morse TEC India Pvt. Ltd., Tiruvallur</li></ul></div>
+      <div class="ind"><h3 class="h3">Machine Tooling &amp; Industrial Machinery</h3><ul>
+        <li>Greaves Cotton Ltd., Chennai</li>
+        <li>Peiner Smag Machinery India Pvt. Ltd., Ranipet</li>
+        <li>Tata International Ltd., Chennai</li></ul></div>
+      <div class="ind"><h3 class="h3">Construction Machinery Manufacturing</h3><ul>
+        <li>Doosan Power Systems India Pvt. Ltd., Poonamallee</li>
+        <li>Schwing Stetter Pvt. Ltd., Irungattukottai</li></ul></div>
+      <div class="ind"><h3 class="h3">Process Industries</h3><ul>
+        <li>United Breweries Limited, Bangalore</li>
+        <li>Hinduja Foundries Limited, Ennore</li>
+        <li>Aro Granite Industries Ltd., Hosur</li>
+        <li>Bekaert Industrial Pvt. Ltd., Chennai</li>
+        <li>Saint-Gobain India Pvt. Ltd., Sriperumbudur</li>
+        <li>Nelcast Limited, Ponneri</li>
+        <li>Chamundi Die Cast India Pvt. Ltd., Ranipet</li>
+        <li>Vijay Garments Ltd., Chennai</li></ul></div>
+      <div class="ind"><h3 class="h3">Commercial &amp; IT Infrastructure</h3><ul>
+        <li>Sutherland Global Services, Shriram Gateway, Perungalathur</li>
+        <li>Sucons IT Park, Chennai</li>
+        <li>Spinks Softech Pvt. Ltd., Gurgaon</li>
+        <li>GMS Elegant Builders, Erode</li>
+        <li>Alexandria, Hyderabad</li></ul></div>
+      <div class="ind"><h3 class="h3">Hospitals &amp; Healthcare</h3><ul>
+        <li>Our Lady of Health Hospital, Thanjavur</li>
+        <li>Apollo Hospitals, Chittoor</li>
+        <li>IMPCOPS, Thiruvanmiyur</li>
+        <li>Government Medical Hospital, Virudhunagar</li>
+        <li>Government Medical Hospital, Nagapattinam</li>
+        <li>Government Medical Hospital, Ramanathapuram</li>
+        <li>Government Medical College and Hospital, Dindigul</li>
+        <li>Government Medical College, Tirunelveli</li>
+        <li>Government Medical College and Hospital, Tiruvallur</li></ul></div>
+    </div>
+    <p style="margin:20px 0 0;font-size:14px;line-height:1.55;color:#4A5463">[Add project scope, year and capacity for each client.]</p>
+  </div>
+</section>
+
+<section class="sec" style="background:#F3EFE8">
+  <div class="wrap">
+    <h2 class="h2">From the site</h2>
+    <div style="margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
+      <img src="./assets/93844ca5fe80a9141ded2c9cfb4cd308.jpg" alt="Switchboard line-up installed on site" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover">
+      <img src="./assets/82427788ea395242315764598592e44c.jpg" alt="Completed interior electrical and ducting installation" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover">
+      <img src="./assets/353de4716c31641e4dac1a72f41b4ab5.jpg" alt="Fire pump room" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover">
+      <img src="./assets/2606f61537d7b1218a9ba9d076063c19.jpg" alt="Ducting installation" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover">
+    </div>
+  </div>
+</section>
+
+<dc-import name="EnquiryBand" hint-size="100%,340px"></dc-import>
+<dc-import name="Footer" hint-size="100%,620px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      ongoing: [
+        { name: 'Spinks Softech', place: 'Sriperumbudur' },
+        { name: 'KPR Institute of Engineering and Technology', place: 'Coimbatore' },
+        { name: 'Kaleesuwari Refinery Private Limited', place: 'Sithalapakkam' },
+        { name: 'Ashok Leyland (Data Center)', place: 'Minjur' },
+        { name: 'Munoth Industries Limited', place: 'Renigunta' },
+        { name: 'Dreamtech Electronics India Pvt. Ltd', place: 'Uttar Pradesh' },
+        { name: 'KRR Air Private Limited', place: 'Gangaikondan' },
+        { name: 'OneAlpha Ventures Ltd', place: 'Oragadam' },
+        { name: 'Hiranandani Industrial Parks', place: 'Sethupakkam' },
+        { name: 'Zomato', place: 'Chennai' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 7800,
+      "title": "Home",
+      "expand": "fill"
+    },
+    {
+      "file": "About.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 4800,
+      "title": "About Us",
+      "expand": "fill"
+    },
+    {
+      "file": "LTPanels.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 5000,
+      "title": "LT Panel Board Manufacturing",
+      "expand": "fill"
+    },
+    {
+      "file": "MEP.dc.html",
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 4600,
+      "title": "MEP Engineering & Contracting",
+      "expand": "fill"
+    },
+    {
+      "file": "Electrical.dc.html",
+      "x": 0,
+      "y": 7920,
+      "w": 1440,
+      "h": 3300,
+      "title": "Electrical Engineering",
+      "expand": "fill"
+    },
+    {
+      "file": "HTWorks.dc.html",
+      "x": 1520,
+      "y": 7920,
+      "w": 1440,
+      "h": 3500,
+      "title": "HT Works & Transformer Installations",
+      "expand": "fill"
+    },
+    {
+      "file": "Mechanical.dc.html",
+      "x": 3040,
+      "y": 7920,
+      "w": 1440,
+      "h": 3000,
+      "title": "Mechanical Installations",
+      "expand": "fill"
+    },
+    {
+      "file": "HVAC.dc.html",
+      "x": 4560,
+      "y": 7920,
+      "w": 1440,
+      "h": 3300,
+      "title": "HVAC & Ducting",
+      "expand": "fill"
+    },
+    {
+      "file": "Fire.dc.html",
+      "x": 0,
+      "y": 11540,
+      "w": 1440,
+      "h": 3500,
+      "title": "Fire Protection Systems",
+      "expand": "fill"
+    },
+    {
+      "file": "Piping.dc.html",
+      "x": 1520,
+      "y": 11540,
+      "w": 1440,
+      "h": 4800,
+      "title": "Piping & Plumbing",
+      "expand": "fill"
+    },
+    {
+      "file": "Liaisoning.dc.html",
+      "x": 3040,
+      "y": 11540,
+      "w": 1440,
+      "h": 3000,
+      "title": "Liaisoning Services",
+      "expand": "fill"
+    },
+    {
+      "file": "Projects.dc.html",
+      "x": 4560,
+      "y": 11540,
+      "w": 1440,
+      "h": 5200,
+      "title": "Projects",
+      "expand": "fill"
+    },
+    {
+      "file": "Clients.dc.html",
+      "x": 0,
+      "y": 16860,
+      "w": 1440,
+      "h": 4200,
+      "title": "Our Clients",
+      "expand": "fill"
+    },
+    {
+      "file": "Contact.dc.html",
+      "x": 1520,
+      "y": 16860,
+      "w": 1440,
+      "h": 3000,
+      "title": "Contact Us",
+      "expand": "fill"
+    },
+    {
+      "file": "Header.dc.html",
+      "x": 3040,
+      "y": 16860,
+      "w": 1440,
+      "h": 120,
+      "title": "Shared header"
+    },
+    {
+      "file": "Footer.dc.html",
+      "x": 4560,
+      "y": 16860,
+      "w": 1440,
+      "h": 620,
+      "title": "Shared footer"
+    },
+    {
+      "file": "EnquiryBand.dc.html",
+      "x": 3040,
+      "y": 17100,
+      "w": 1440,
+      "h": 340,
+      "title": "Shared enquiry band"
+    },
+    {
+      "file": "Banner.dc.html",
+      "x": 4560,
+      "y": 17600,
+      "w": 1440,
+      "h": 520,
+      "title": "Shared page banner"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}
