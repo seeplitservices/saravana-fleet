@@ -344,14 +344,14 @@ export const api = {
   // Documents
   async getDocuments(vehicleId?: string): Promise<DocumentRecord[]> {
     const url = vehicleId ? `${API_BASE}/documents?vehicleId=${encodeURIComponent(vehicleId)}` : `${API_BASE}/documents`;
-    const res = await fetch(url);
+    const res = await fetch(url, { cache: 'no-store', headers: getAuthHeaders() });
     return res.json();
   },
 
   async createDocument(data: Partial<DocumentRecord>): Promise<DocumentRecord> {
     const res = await fetch(`${API_BASE}/documents`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
       body: JSON.stringify(data),
     });
     if (!res.ok) {
@@ -364,7 +364,7 @@ export const api = {
   async updateDocument(id: string, data: Partial<DocumentRecord>): Promise<DocumentRecord> {
     const res = await fetch(`${API_BASE}/documents/${id}`, {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
       body: JSON.stringify(data),
     });
     if (!res.ok) throw new Error('Failed to update document');
@@ -374,6 +374,7 @@ export const api = {
   async deleteDocument(id: string): Promise<boolean> {
     const res = await fetch(`${API_BASE}/documents/${id}`, {
       method: 'DELETE',
+      headers: getAuthHeaders(),
     });
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));

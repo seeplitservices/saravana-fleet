@@ -994,6 +994,7 @@ export const App: React.FC = () => {
                 onAddDocument={handleAddDocument}
                 onUpdateDocument={handleUpdateDocument}
                 onDeleteDocument={handleDeleteDocument}
+                currentUser={currentUser}
               />
             ) : currentTab === 'expenses' ? (
               <ExpensesPage

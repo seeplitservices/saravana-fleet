@@ -642,6 +642,11 @@ export function createFleetRouter(dataStore: DataStore): Router {
 
   router.delete('/documents/:id', async (req: Request, res: Response) => {
     try {
+      const userRole = safeDecode((req.headers['x-user-role'] as string) || (req.query.userRole as string));
+      if (userRole && userRole !== 'super_admin' && userRole !== 'operations_manager') {
+        res.status(403).json({ error: 'Only Super Admin or Operations Manager can delete compliance documents' });
+        return;
+      }
       const success = await dataStore.deleteDocument(String(req.params.id));
       if (!success) {
         res.status(404).json({ error: 'Document not found' });

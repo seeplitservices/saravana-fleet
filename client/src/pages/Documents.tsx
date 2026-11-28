@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { FileText, Plus, Search, Download, Edit2, Trash2, X, AlertCircle, ExternalLink, ShieldCheck, Upload } from 'lucide-react';
-import { DocumentRecord, Vehicle } from '../types';
+import { DocumentRecord, Vehicle, AuthUser, ROLE_PERMISSIONS } from '../types';
 import { StatusBadge } from '../components/StatusBadge';
 import { ConfirmModal } from '../components/ConfirmModal';
 import { formatDate, formatRelativeDays } from '../utils/formatters';
@@ -12,6 +12,7 @@ interface DocumentsProps {
   onAddDocument: (data: Partial<DocumentRecord>) => Promise<void>;
   onUpdateDocument: (id: string, data: Partial<DocumentRecord>) => Promise<void>;
   onDeleteDocument?: (id: string) => Promise<void>;
+  currentUser?: AuthUser | null;
 }
 
 export const DocumentsPage: React.FC<DocumentsProps> = ({
@@ -20,7 +21,13 @@ export const DocumentsPage: React.FC<DocumentsProps> = ({
   onAddDocument,
   onUpdateDocument,
   onDeleteDocument,
+  currentUser,
 }) => {
+  const userRole = currentUser?.role || 'super_admin';
+  const permissions = ROLE_PERMISSIONS[userRole] || ROLE_PERMISSIONS.super_admin;
+  const canEditDoc = permissions.canEditDocument;
+  const canDeleteDoc = permissions.canDeleteDocument && Boolean(onDeleteDocument);
+  const showActionsColumn = canEditDoc || canDeleteDoc;
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedVehicle, setSelectedVehicle] = useState<string>('all');
   const [selectedType, setSelectedType] = useState<string>('all');
@@ -76,7 +83,7 @@ export const DocumentsPage: React.FC<DocumentsProps> = ({
       issuer: '',
       file_url: '',
       notes: '',
-      recorded_by: 'Compliance Officer',
+      recorded_by: currentUser?.driverName || currentUser?.name || 'Compliance Officer',
     });
     setFormError(null);
     setIsModalOpen(true);
@@ -173,13 +180,15 @@ export const DocumentsPage: React.FC<DocumentsProps> = ({
           </div>
         </div>
 
-        <button
-          onClick={handleOpenAdd}
-          className="flex items-center justify-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-sm shadow-blue-500/20 transition-all active:scale-95"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Add Document</span>
-        </button>
+        {permissions.canAddDocument && (
+          <button
+            onClick={handleOpenAdd}
+            className="flex items-center justify-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-sm shadow-blue-500/20 transition-all active:scale-95"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Add Document</span>
+          </button>
+        )}
       </div>
 
       {/* Documents Table */}
@@ -196,7 +205,7 @@ export const DocumentsPage: React.FC<DocumentsProps> = ({
                 <th className="py-3 px-4">Status</th>
                 <th className="py-3 px-4">Issuer / Insurer</th>
                 <th className="py-3 px-4">File / Link</th>
-                <th className="py-3 px-4 text-right">Action</th>
+                {showActionsColumn && <th className="py-3 px-4 text-right">Action</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -237,30 +246,34 @@ export const DocumentsPage: React.FC<DocumentsProps> = ({
                         <span className="text-slate-400 text-[11px] italic">No document attached</span>
                       )}
                     </td>
-                    <td className="py-3 px-4 text-right">
-                      <button
-                        onClick={() => handleOpenEdit(doc)}
-                        className="p-1.5 text-slate-400 hover:text-blue-600 rounded-lg hover:bg-blue-50 transition-colors"
-                        title="Edit document"
-                      >
-                        <Edit2 className="w-3.5 h-3.5" />
-                      </button>
-                      {onDeleteDocument && (
-                        <button
-                          onClick={() => setDeletingDoc(doc)}
-                          className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors ml-1"
-                          title="Delete document"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      )}
-                    </td>
+                    {showActionsColumn && (
+                      <td className="py-3 px-4 text-right">
+                        {canEditDoc && (
+                          <button
+                            onClick={() => handleOpenEdit(doc)}
+                            className="p-1.5 text-slate-400 hover:text-blue-600 rounded-lg hover:bg-blue-50 transition-colors"
+                            title="Edit document"
+                          >
+                            <Edit2 className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                        {canDeleteDoc && (
+                          <button
+                            onClick={() => setDeletingDoc(doc)}
+                            className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors ml-1"
+                            title="Delete document"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </td>
+                    )}
                   </tr>
                 );
               })}
               {filteredDocs.length === 0 && (
                 <tr>
-                  <td colSpan={9} className="py-12 text-center text-slate-400">
+                  <td colSpan={showActionsColumn ? 9 : 8} className="py-12 text-center text-slate-400">
                     <FileText className="w-8 h-8 mx-auto mb-2 text-slate-300" />
                     <p className="font-medium">No compliance documents found.</p>
                   </td>

@@ -266,7 +266,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, RolePermissions> = {
     canExportCSV: false,
   },
   driver: {
-    allowedTabs: ['trips'],
+    allowedTabs: ['trips', 'documents'],
     canAddVehicle: false,
     canEditVehicle: false,
     canDeleteVehicle: false,
@@ -283,7 +283,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, RolePermissions> = {
     canAddMaintenance: false,
     canEditMaintenance: false,
     canDeleteMaintenance: false,
-    canAddDocument: false,
+    canAddDocument: true,
     canEditDocument: false,
     canDeleteDocument: false,
     canManageSettings: false,
