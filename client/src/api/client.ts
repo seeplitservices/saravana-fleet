@@ -39,18 +39,18 @@ function getAuthHeaders(): Record<string, string> {
 export const api = {
   // Sync
   async getSyncStatus(): Promise<SyncStatus> {
-    const res = await fetch(`${API_BASE}/sync/status`);
+    const res = await fetch(`${API_BASE}/sync/status`, { cache: 'no-store' });
     return res.json();
   },
 
   async refreshSync(): Promise<{ success: boolean; status: SyncStatus }> {
-    const res = await fetch(`${API_BASE}/sync/refresh`, { method: 'POST' });
+    const res = await fetch(`${API_BASE}/sync/refresh`, { method: 'POST', cache: 'no-store' });
     return res.json();
   },
 
   // Vehicles
   async getVehicles(): Promise<Vehicle[]> {
-    const res = await fetch(`${API_BASE}/vehicles`);
+    const res = await fetch(`${API_BASE}/vehicles`, { cache: 'no-store' });
     return res.json();
   },
 
@@ -97,12 +97,12 @@ export const api = {
   // Trips
   async getTrips(vehicleId?: string): Promise<Trip[]> {
     const url = vehicleId ? `${API_BASE}/trips?vehicleId=${encodeURIComponent(vehicleId)}` : `${API_BASE}/trips`;
-    const res = await fetch(url);
+    const res = await fetch(url, { cache: 'no-store' });
     return res.json();
   },
 
   async getActiveTrip(vehicleId: string): Promise<Trip | null> {
-    const res = await fetch(`${API_BASE}/trips/active/${encodeURIComponent(vehicleId)}`);
+    const res = await fetch(`${API_BASE}/trips/active/${encodeURIComponent(vehicleId)}`, { cache: 'no-store' });
     if (!res.ok) return null;
     return res.json();
   },

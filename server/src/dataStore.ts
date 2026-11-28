@@ -182,7 +182,7 @@ export function parseTripFromRow(
   const enroute = valByHeader(/(ENROUTE|VIA|STOPS)/) || undefined;
   const idFromSheet = valByHeader(/^(TRIP ID|ID)$/);
   const rawVeh = valByHeader(/^(VEHICLE|VEHICLE ID|VEHICLE_ID|REGISTRATION|REG NO)$/);
-  const resolvedVehicleId = rawVeh || vehicleId;
+  const resolvedVehicleId = vehicleId || rawVeh;
 
   return {
     trip_id: idFromSheet || `trip-s-${candidateTab}-${rowIndex}`,
@@ -564,12 +564,10 @@ export class DataStore {
           const vColIdx = headers.findIndex(h => /^(VEHICLE|VEHICLE ID|VEHICLE_ID|REGISTRATION|REG NO)$/i.test(h.trim()));
           for (let i = 1; i < tabRows.length; i++) {
             const r = tabRows[i];
-            let vId = this.vehicles[0]?.vehicle_id || 'veh-default';
-            if (vColIdx !== -1 && r[vColIdx]) {
-              const matchV = this.getVehicleById(String(r[vColIdx]));
-              if (matchV) vId = matchV.vehicle_id;
-            }
-            const parsedTrip = parseTripFromRow(headers, r, generalTripsTab, i + 1, vId);
+            if (vColIdx === -1 || !r[vColIdx]) continue;
+            const matchV = this.getVehicleById(String(r[vColIdx]));
+            if (!matchV) continue;
+            const parsedTrip = parseTripFromRow(headers, r, generalTripsTab, i + 1, matchV.vehicle_id);
             if (parsedTrip) {
               loadedTrips.push(parsedTrip);
             }
@@ -596,10 +594,10 @@ export class DataStore {
               const cleanT = tab.toLowerCase().replace(/[\s\-_]/g, '');
               return (cleanReg && cleanT.includes(cleanReg)) || (cleanName && cleanT.includes(cleanName));
             });
-            const vId = matchedV ? matchedV.vehicle_id : (this.vehicles[0]?.vehicle_id || 'veh-default');
+            if (!matchedV) continue;
             for (let i = 1; i < tabRows.length; i++) {
               const r = tabRows[i];
-              const parsedTrip = parseTripFromRow(headers, r, tab, i + 1, vId);
+              const parsedTrip = parseTripFromRow(headers, r, tab, i + 1, matchedV.vehicle_id);
               if (parsedTrip) {
                 loadedTrips.push(parsedTrip);
               }

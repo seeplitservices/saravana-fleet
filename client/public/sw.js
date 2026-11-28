@@ -1,5 +1,5 @@
 // Service Worker for Saravanan Fleet Management PWA
-const CACHE_NAME = 'seepl-fleet-v1';
+const CACHE_NAME = 'seepl-fleet-v2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
