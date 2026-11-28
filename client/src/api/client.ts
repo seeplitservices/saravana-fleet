@@ -13,7 +13,7 @@ function resolveApiBase(): string {
   }
   // In production (Vercel / deployed build), default cleanly to the live Render backend
   if (import.meta.env.PROD) {
-    return 'https://saravanan-fleet.onrender.com/api';
+    return 'https://saravana-fleet.onrender.com/api';
   }
   return 'http://localhost:5001/api';
 }
