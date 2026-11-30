@@ -819,7 +819,7 @@ export const App: React.FC = () => {
   const activeAlertCount = alerts.filter(a => a.severity === 'critical' && !a.dismissed).length;
 
   // Browser notifications for critical alerts
-  useAlertNotifications(alerts);
+  useAlertNotifications(alerts, currentUser);
 
   // If user is not authenticated, render Login Page
   if (!currentUser) {

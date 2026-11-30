@@ -873,4 +873,26 @@ export const api = {
     });
     return res.json();
   },
+
+  // Web Push Subscriptions
+  async getVapidPublicKey(): Promise<string> {
+    const res = await fetch(`${API_BASE}/push/vapid-public-key`, { cache: 'no-store' });
+    if (!res.ok) return '';
+    const data = await res.json().catch(() => ({}));
+    return (data.publicKey || '').trim();
+  },
+
+  async subscribeToPush(subscription: {
+    endpoint: string;
+    keys: { p256dh: string; auth: string };
+    user_id?: string;
+    role?: string;
+  }): Promise<boolean> {
+    const res = await fetch(`${API_BASE}/push/subscribe`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+      body: JSON.stringify(subscription),
+    });
+    return res.ok;
+  },
 };
