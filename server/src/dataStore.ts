@@ -1,7 +1,9 @@
 import { v4 as uuidv4 } from 'uuid';
-import { Vehicle, Trip, GateStatus, TripStatus, FuelRecord, MaintenanceRecord, DocumentRecord, ExpenseRecord, SettingRecord, SyncStatus, AppUser, DriverRecord } from './types/index.js';
+import { Vehicle, Trip, GateStatus, TripStatus, FuelRecord, MaintenanceRecord, DocumentRecord, ExpenseRecord, SettingRecord, SyncStatus, AppUser, DriverRecord, AlertItem } from './types/index.js';
 import { GoogleSheetsClient } from './googleSheets.js';
 import { config } from './config.js';
+import { AlertEngine } from './alerts.js';
+import { PushSubscriptionRecord } from './pushNotifications.js';
 
 export const DEFAULT_USERS: AppUser[] = [
   {
@@ -222,6 +224,7 @@ export class DataStore {
   private settings: SettingRecord[] = [];
   private users: AppUser[] = [];
   private drivers: DriverRecord[] = [];
+  private pushSubscriptions: PushSubscriptionRecord[] = [];
   private dismissedAlertIds: Set<string> = new Set();
 
   // Write-lock: timestamp of last write (POST/PUT/DELETE). Background pull
@@ -372,6 +375,7 @@ export class DataStore {
     this.expenseRecords = [];
     this.users = [...DEFAULT_USERS];
     this.drivers = [...DEFAULT_DRIVERS];
+    this.pushSubscriptions = [];
 
     this.settings = [
       { key: 'SERVICE_ALERT_DAYS', value: '30,15,7', description: 'Alert warning thresholds in days before document/service due' },
@@ -449,7 +453,7 @@ export class DataStore {
       // 1. Discover available tabs — force a fresh metadata read so newly created vehicle tabs
       //    (added since the last 60-second cache) are included in this sync cycle.
       const allTabs = await this.sheetsClient.getSheetsMetadata(true);
-      const coreTabs = ['Vehicles', 'Fuel', 'Maintenance', 'Documents', 'Expenses', 'Users', 'Drivers', 'Settings'];
+      const coreTabs = ['Vehicles', 'Fuel', 'Maintenance', 'Documents', 'Expenses', 'Users', 'Drivers', 'Settings', 'PushSubscriptions'];
 
       // 2. Ensure required tabs exist only if missing
       if (!this.initialTabsEnsured) {
@@ -494,6 +498,11 @@ export class DataStore {
           if (missingCore.includes('Settings')) {
             creationPromises.push(this.sheetsClient.ensureTabExists('Settings', [
               'key', 'value', 'description'
+            ]));
+          }
+          if (missingCore.includes('PushSubscriptions')) {
+            creationPromises.push(this.sheetsClient.ensureTabExists('PushSubscriptions', [
+              'endpoint', 'p256dh', 'auth', 'user_id', 'role', 'created_at'
             ]));
           }
           await Promise.all(creationPromises);
@@ -836,6 +845,28 @@ export class DataStore {
           console.warn('[DataStore] Failed to seed Settings tab in Google Sheets:', seedErr.message);
         }
       }
+
+      // 10. Read PushSubscriptions
+      const pushRows = batchData.get('PushSubscriptions') || [];
+      const parsedSubs: PushSubscriptionRecord[] = [];
+      if (pushRows.length > 1) {
+        for (let i = 1; i < pushRows.length; i++) {
+          const r = pushRows[i];
+          const endpoint = (r[0] || '').toString().trim();
+          const p256dh = (r[1] || '').toString().trim();
+          const auth = (r[2] || '').toString().trim();
+          if (!endpoint || !p256dh || !auth) continue;
+          parsedSubs.push({
+            endpoint,
+            keys: { p256dh, auth },
+            user_id: (r[3] || '').toString().trim() || undefined,
+            role: (r[4] || '').toString().trim() || undefined,
+            created_at: (r[5] || '').toString().trim() || undefined,
+            row_index: i + 1,
+          });
+        }
+      }
+      this.pushSubscriptions = parsedSubs;
 
       this.syncStatus = {
         last_synced_at: new Date().toISOString(),
@@ -2171,5 +2202,131 @@ export class DataStore {
 
   public getDismissedAlerts(): Set<string> {
     return this.dismissedAlertIds;
+  }
+
+  // --- PUSH SUBSCRIPTIONS & DAILY ALERTS ---
+  public getPushSubscriptions(): PushSubscriptionRecord[] {
+    return this.pushSubscriptions;
+  }
+
+  public async addPushSubscription(sub: PushSubscriptionRecord): Promise<PushSubscriptionRecord> {
+    const existing = this.pushSubscriptions.find(s => s.endpoint === sub.endpoint);
+    if (existing) {
+      return existing;
+    }
+
+    const record: PushSubscriptionRecord = {
+      ...sub,
+      created_at: sub.created_at || new Date().toISOString(),
+    };
+    this.pushSubscriptions.push(record);
+
+    if (this.sheetsClient.isConfigured()) {
+      try {
+        await this.sheetsClient.appendRow('PushSubscriptions', [
+          record.endpoint,
+          record.keys.p256dh,
+          record.keys.auth,
+          record.user_id || '',
+          record.role || '',
+          record.created_at || '',
+        ]);
+      } catch (err: any) {
+        console.warn('[DataStore] Failed saving push subscription to Google Sheets:', err.message);
+      }
+    }
+    return record;
+  }
+
+  public async removePushSubscription(endpoint: string): Promise<void> {
+    this.pushSubscriptions = this.pushSubscriptions.filter(s => s.endpoint !== endpoint);
+    if (this.sheetsClient.isConfigured()) {
+      try {
+        const rows = await this.sheetsClient.readSheetValues('PushSubscriptions');
+        const rowIndex = rows.findIndex((r, idx) => idx > 0 && (r[0] || '').toString().trim() === endpoint) + 1;
+        if (rowIndex > 1) {
+          await this.sheetsClient.deleteRow('PushSubscriptions', rowIndex);
+        }
+      } catch (err: any) {
+        console.warn('[DataStore] Failed removing expired push subscription:', err.message);
+      }
+    }
+  }
+
+  public evaluateDailyAlerts(): {
+    expiringDocs: AlertItem[];
+    dueServices: AlertItem[];
+    openTrips: Trip[];
+    totalAlerts: number;
+    summaryTitle: string;
+    summaryBody: string;
+  } {
+    const allAlerts = AlertEngine.generateAlerts({
+      vehicles: this.vehicles,
+      trips: this.trips,
+      maintenance: this.maintenanceRecords,
+      documents: this.documentRecords,
+      settings: this.settings,
+      dismissedIds: this.dismissedAlertIds,
+    }).filter(a => !a.dismissed);
+
+    // 1. Compliance documents expiring in 7, 1, 0 days or already overdue
+    const expiringDocs = allAlerts.filter(
+      a =>
+        (a.type === 'DOC_EXPIRED' || a.type === 'DOC_EXPIRING_SOON') &&
+        a.remaining_days !== undefined &&
+        a.remaining_days !== null &&
+        (a.remaining_days < 0 || a.remaining_days === 7 || a.remaining_days === 1 || a.remaining_days === 0)
+    );
+
+    // 2. Maintenance due within SERVICE_ALERT_DAYS / SERVICE_ALERT_KM
+    const alertKmSetting = this.settings.find(s => s.key === 'SERVICE_ALERT_KM')?.value || '10000,500';
+    const kmThresholds = alertKmSetting.split(',').map(s => parseInt(s.trim(), 10)).filter(n => !isNaN(n));
+    const maxKmThreshold = kmThresholds.length > 0 ? Math.max(...kmThresholds) : 1000;
+
+    const dueServices = allAlerts.filter(a => {
+      if (a.type === 'SERVICE_OVERDUE' || a.type === 'SERVICE_DATE') return true;
+      if (a.type === 'SERVICE_KM' && a.remaining_km !== undefined && a.remaining_km !== null) {
+        return a.remaining_km <= maxKmThreshold;
+      }
+      return false;
+    });
+
+    // 3. Unfinished trips left open from previous days
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const openTrips = this.trips.filter(t => {
+      const isCompleted =
+        t.status === 'COMPLETED' ||
+        t.trip_status === 'COMPLETED' ||
+        t.gate_status === 'COMPLETED';
+      if (isCompleted) return false;
+      const tripDate = (t.date || '').trim().slice(0, 10);
+      return Boolean(tripDate && tripDate < todayStr);
+    });
+
+    const totalAlerts = expiringDocs.length + dueServices.length + openTrips.length;
+
+    const parts: string[] = [];
+    if (expiringDocs.length > 0) parts.push(`${expiringDocs.length} expiring/overdue doc(s)`);
+    if (dueServices.length > 0) parts.push(`${dueServices.length} service(s) due`);
+    if (openTrips.length > 0) parts.push(`${openTrips.length} open trip(s) from prior days`);
+
+    const summaryTitle =
+      totalAlerts > 0
+        ? `SEEPL Fleet Alert: ${totalAlerts} Action Item${totalAlerts === 1 ? '' : 's'}`
+        : 'SEEPL Fleet Alert: All Clear';
+    const summaryBody =
+      totalAlerts > 0
+        ? `Daily check: ${parts.join(', ')}.`
+        : 'No expiring documents, due services, or open trips.';
+
+    return {
+      expiringDocs,
+      dueServices,
+      openTrips,
+      totalAlerts,
+      summaryTitle,
+      summaryBody,
+    };
   }
 }

@@ -2,6 +2,7 @@ import { Router, Request, Response } from 'express';
 import { DataStore } from './dataStore.js';
 import { AnalyticsEngine, DateFilter } from './analytics.js';
 import { AlertEngine } from './alerts.js';
+import { getVapidPublicKey } from './pushNotifications.js';
 
 export function createFleetRouter(dataStore: DataStore): Router {
   const router = Router();
@@ -733,6 +734,30 @@ export function createFleetRouter(dataStore: DataStore): Router {
       dataStore.dismissAlert(alertId);
     }
     res.json({ success: true, alertId });
+  });
+
+  // --- WEB PUSH SUBSCRIPTIONS ---
+  router.get('/push/vapid-public-key', (_req: Request, res: Response) => {
+    res.json({ publicKey: getVapidPublicKey() });
+  });
+
+  router.post('/push/subscribe', async (req: Request, res: Response) => {
+    try {
+      const { endpoint, keys, user_id, role } = req.body || {};
+      if (!endpoint || !keys?.p256dh || !keys?.auth) {
+        res.status(400).json({ error: 'Invalid push subscription payload' });
+        return;
+      }
+      const saved = await dataStore.addPushSubscription({
+        endpoint,
+        keys: { p256dh: keys.p256dh, auth: keys.auth },
+        user_id,
+        role,
+      });
+      res.status(201).json({ success: true, subscription: saved });
+    } catch (err: any) {
+      res.status(500).json({ error: err.message });
+    }
   });
 
   // --- ANALYTICS ENGINE ENDPOINT ---

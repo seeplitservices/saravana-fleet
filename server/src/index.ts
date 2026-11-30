@@ -9,6 +9,7 @@ import { config } from './config.js';
 import { DataStore } from './dataStore.js';
 import { GoogleDriveClient } from './googleDrive.js';
 import { createFleetRouter } from './routes.js';
+import { sendPushNotification } from './pushNotifications.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -169,6 +170,60 @@ const dataStore = new DataStore();
 
 // Mount Fleet REST API
 app.use('/api', createFleetRouter(dataStore));
+
+// Cron-triggered Daily Alerts & Web Push Notification endpoint
+app.get('/api/cron/daily-alerts', async (req, res) => {
+  const expectedSecret = (process.env.CRON_SECRET || '').trim();
+  const providedSecret = String(req.query.secret || req.headers['x-cron-secret'] || '').trim();
+
+  if (!expectedSecret || providedSecret !== expectedSecret) {
+    res.status(401).json({ ok: false, error: 'Unauthorized' });
+    return;
+  }
+
+  try {
+    // Force a fresh Google Sheets sync so latest Documents, Maintenance & Trips are loaded after cold starts
+    await dataStore.syncWithGoogleSheets();
+
+    const evaluation = dataStore.evaluateDailyAlerts();
+    let alertsSent = 0;
+
+    if (evaluation.totalAlerts > 0) {
+      const pushResult = await sendPushNotification(
+        dataStore.getPushSubscriptions(),
+        {
+          title: evaluation.summaryTitle,
+          body: evaluation.summaryBody,
+          url: '/#alerts',
+          tag: 'seepl-daily-alerts',
+          data: {
+            expiringDocs: evaluation.expiringDocs.length,
+            dueServices: evaluation.dueServices.length,
+            openTrips: evaluation.openTrips.length,
+          },
+        },
+        (expiredEndpoint) => dataStore.removePushSubscription(expiredEndpoint)
+      );
+      alertsSent = pushResult.sentCount;
+    }
+
+    res.json({
+      ok: true,
+      alertsSent,
+      alertsFound: evaluation.totalAlerts,
+      summary: {
+        expiringDocs: evaluation.expiringDocs.length,
+        dueServices: evaluation.dueServices.length,
+        openTrips: evaluation.openTrips.length,
+        message: evaluation.summaryBody,
+      },
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err: any) {
+    console.error('[Cron] Daily alerts error:', err);
+    res.status(500).json({ ok: false, error: err?.message || 'Failed to evaluate daily alerts' });
+  }
+});
 
 // Health check
 app.get('/api/health', (_req, res) => {
