@@ -2270,13 +2270,13 @@ export class DataStore {
       dismissedIds: this.dismissedAlertIds,
     }).filter(a => !a.dismissed);
 
-    // 1. Compliance documents expiring in 7, 1, 0 days or already overdue
+    // 1. Compliance documents expiring within 7 days (0..7) or already overdue (< 0)
     const expiringDocs = allAlerts.filter(
       a =>
         (a.type === 'DOC_EXPIRED' || a.type === 'DOC_EXPIRING_SOON') &&
         a.remaining_days !== undefined &&
         a.remaining_days !== null &&
-        (a.remaining_days < 0 || a.remaining_days === 7 || a.remaining_days === 1 || a.remaining_days === 0)
+        a.remaining_days <= 7
     );
 
     // 2. Maintenance due within SERVICE_ALERT_DAYS / SERVICE_ALERT_KM

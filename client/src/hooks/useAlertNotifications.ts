@@ -94,14 +94,23 @@ export function useAlertNotifications(alerts: AlertItem[], currentUser?: AuthUse
 
     criticalAlerts.forEach(alert => {
       notifiedIds.current.add(alert.id);
+      const title = `🚨 Fleet Alert — ${alert.vehicle_name}`;
+      const options = {
+        body: `${alert.title}\n${alert.description}`,
+        icon: '/icon-192.png',
+        badge: '/icon-192.png',
+        tag: alert.id,
+        data: { url: '/#alerts' },
+      };
       try {
-        new Notification(`🚨 Fleet Alert — ${alert.vehicle_name}`, {
-          body: `${alert.title}\n${alert.description}`,
-          icon: '/icon-192.png',
-          tag: alert.id,
-        });
+        new Notification(title, options);
       } catch {
-        // Notification API may be blocked in background tabs on mobile
+        // Android Chrome blocks `new Notification()` and requires ServiceWorkerRegistration.showNotification()
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.ready
+            .then((reg) => reg.showNotification(title, options))
+            .catch(() => {});
+        }
       }
     });
   }, [alerts]);
